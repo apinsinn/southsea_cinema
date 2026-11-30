@@ -15,5 +15,36 @@ class Movie {
       required this.screeningTime,
       required this.ticketPrice,
       required this.imageUrl});
-  String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
-}
+
+  String get formattedPrice {
+    return '£${ticketPrice.toStringAsFixed(2)}';
+  }
+
+
+  factory Movie.fromJson(Map<String, dynamic> json) {
+      final String id = json['id'] as String;
+      final String title = json['title'] as String;
+      final String synopsis = json['synopsis'] as String;
+      final String ageRating = json['ageRating'] as String;
+      final String screeningTime = json['screeningTime'] as String;
+      final double ticketPrice = json['ticketPrice'] as double;
+      final String imageUrl = json['imageUrl'] as String;
+      
+
+  
+
+
+
+
+return Movie(
+  id: id,
+  title: title,
+  synopsis: synopsis,
+  ageRating: ageRating,
+  screeningTime: screeningTime,
+  ticketPrice: ticketPrice,
+  imageUrl: imageUrl,
+
+
+);
+}}
