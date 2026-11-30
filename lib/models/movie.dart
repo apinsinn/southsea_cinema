@@ -27,7 +27,8 @@ class Movie {
     final String synopsis = json['synopsis'] as String;
     final String ageRating = json['ageRating'] as String;
     final String screeningTime = json['screeningTime'] as String;
-    final double ticketPrice = json['ticketPrice'] as double;
+    final num priceNumber = json['ticketPrice'] as num;
+    final double ticketPrice = priceNumber.toDouble();
     final String imageUrl = json['imageUrl'] as String;
       
 

@@ -55,6 +55,43 @@ void main() {
 
       expect(movie.formattedPrice, '£10.50');
     });
+
+    test('JSON conversion preserves every sandwich field', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': '1',
+        'title': 'Spirited Away',
+        'synopsis': 'During her family\'s move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.',
+        'ageRating': 'PG',
+        'screeningTime': '2026-10-14 19:00:00',
+        'ticketPrice': 10.5,
+        'imageUrl': 'assets/images/spirited.jpg',
+      };
+
+      final Movie movie = Movie.fromJson(data);
+      expect(movie.id, '1');
+      expect(movie.title, 'Spirited Away');
+      expect(movie.synopsis, 'During her family\'s move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.');
+      expect(movie.ageRating, 'PG');
+      expect(movie.screeningTime, '2026-10-14 19:00:00');
+      expect(movie.ticketPrice, 10.5);
+      expect(movie.imageUrl, 'assets/images/spirited.jpg');
+      expect(movie.toJson(), data);
+    });
+
+    test('fromJson accepts a whole-number price', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 'test',
+        'title': 'Test Movie',
+        'synopsis': 'Test Movie synopsis',
+        'ageRating': 'PG',
+        'screeningTime': 'screeningTime',
+        'ticketPrice': 10,
+        'imageUrl' : 'assets/images/spirited.jpg',
+      };
+      final Movie movie = Movie.fromJson(data);
+      expect(movie.ticketPrice, 10.0);
+      expect(movie.ticketPrice, isA<double>());
+    });
   });
   group('MovieRepository tests', () {
     test('getMovieById returns matching movie when id exists', () {
