@@ -3,6 +3,7 @@ import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   group('Movie Model Tests', () {
     test('Movie model with the correct properties', () {
       const movie = Movie(
@@ -137,4 +138,15 @@ void main() {
       expect(movie, isNull);
     });
   });
+    
+    test('loadMovieFromAsset reads the bundled JSON menu', () async{
+      final MovieRepository repository = MovieRepository();
+      final List<Movie> movies = await repository.loadMoviesFromAsset();
+
+      expect(movies.length, 2);
+      expect(movies[0].id, '1');
+      expect(movies[1].id, '2');
+    });
+
+    
 }
