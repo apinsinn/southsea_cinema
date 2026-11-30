@@ -27,7 +27,20 @@ class _MovieCardState extends State<MovieCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Image.asset(widget.movie.imageUrl,
-                        width: 100, height: 150, fit: BoxFit.cover),
+                        width: 100, height: 150, fit: BoxFit.cover,
+                        errorBuilder: (
+                          BuildContext context,
+                          Object error,
+                          StackTrace? stackTrace,
+                        ){
+                          return const SizedBox(
+                            width: 80,
+                            height: 80,
+                            child: Center(child: Text('Image unavailable'),
+                            ),
+                          );
+                        },
+                        ),
                     const SizedBox(width: 8),
                     Expanded(
                         child: Column(
@@ -72,16 +85,15 @@ class _MovieCardState extends State<MovieCard> {
                           label: 'Book Now',
                           onPressed: () {
                             Navigator.push(context, 
-                            MaterialPageRoute(builder: (context) => MovieListing(movie: widget.movie)));
+                            MaterialPageRoute(builder: (context) => MovieListing(movie: widget.movie),),);
                               
   },
                                       
 
                           
-            )]),
+            ),],),
                 //const SizedBox(height: 8),
                 //Text(_bookingMessage, style: const TextStyle(fontSize: 16)),
-              ],
-            )));    
-  }
+            ],),),   
+  );}
 }

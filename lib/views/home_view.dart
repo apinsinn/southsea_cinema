@@ -40,7 +40,7 @@ class _HomeViewState extends State<HomeView> {
         return;
       }
       setState(() {
-        _errorMessage = 'Could not load the menu: $error';
+        _errorMessage = 'Could not load the movies: $error';
         _loading = false;
       });
     }
@@ -50,21 +50,33 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final movieRepository = MovieRepository();
-    final List<Movie> movies = movieRepository.getMovies();
+    final Widget body;
+    if (_loading) {
+      body = const Center(child: CircularProgressIndicator());
+    } else if (_errorMessage.isNotEmpty) {
+      body =  Center(child: Text(_errorMessage));
+    } else {
+      body = ListView.builder(
+        itemCount: _movies.length,
+        itemBuilder: (BuildContext context, int index) {
+          return MovieCard(movie: _movies[index]);
+        },
+      );
+    }
+
+
+
+
+
 
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle),
-      ),
-      drawer: const NavDrawer(),
-      body: ListView.builder(
-        itemCount: movies.length,
-        itemBuilder: (context, index) {
-          return MovieCard(movie: movies[index]);
-        },
-      ),
-    );
+        ),
+        drawer: const NavDrawer(),
+        body: body);
+  
+      
   }
 }
 

@@ -16,5 +16,25 @@
         "screeningTime": "2026-10-13 19:00:00",
         "ticketPrice": 10.00,
         "imageUrl": "assets/images/akira.jpg"
+    },
+    {
+        "id": "3",
+        "title": "Howl's Moving Castle",
+        "synopsis": "Floating house",
+        "ageRating": "PG",
+        "screeningTime": "2026-10-15 19:00:00",
+        "ticketPrice": 10.00,
+        "imageUrl": "assets/images/howls.jpg"
+
+    },
+    {
+        "id": "nonexistent",
+        "title": "Nonexistent movie",
+        "synopsis": "Item not real",
+        "ageRating": "nr",
+        "screeningTime": "no real time or date",
+        "ticketPrice": 0.00,
+        "imageUrl": "assets/images/doesntexist.jpg"
     }
+
 ]
