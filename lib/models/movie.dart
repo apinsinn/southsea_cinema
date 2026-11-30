@@ -22,13 +22,13 @@ class Movie {
 
 
   factory Movie.fromJson(Map<String, dynamic> json) {
-      final String id = json['id'] as String;
-      final String title = json['title'] as String;
-      final String synopsis = json['synopsis'] as String;
-      final String ageRating = json['ageRating'] as String;
-      final String screeningTime = json['screeningTime'] as String;
-      final double ticketPrice = json['ticketPrice'] as double;
-      final String imageUrl = json['imageUrl'] as String;
+    final String id = json['id'] as String;
+    final String title = json['title'] as String;
+    final String synopsis = json['synopsis'] as String;
+    final String ageRating = json['ageRating'] as String;
+    final String screeningTime = json['screeningTime'] as String;
+    final double ticketPrice = json['ticketPrice'] as double;
+    final String imageUrl = json['imageUrl'] as String;
       
 
   
@@ -48,5 +48,17 @@ class Movie {
 
 );
 }
+ Map<String, dynamic> toJson(){
+  final Map<String, dynamic> data = <String, dynamic>{
+    'id': id,
+    'title': title,
+    'synopsis': synopsis,
+    'ageRating': ageRating,
+    'screeningTime': screeningTime,
+    'ticketPrice': ticketPrice,
+    'imageUrl': imageUrl,
+  };
+  return data;
+ }
 
 }
