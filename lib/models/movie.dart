@@ -36,15 +36,17 @@ class Movie {
 
 
 
-return Movie(
-  id: id,
-  title: title,
-  synopsis: synopsis,
-  ageRating: ageRating,
-  screeningTime: screeningTime,
-  ticketPrice: ticketPrice,
-  imageUrl: imageUrl,
+  return Movie(
+    id: id,
+    title: title,
+    synopsis: synopsis,
+    ageRating: ageRating,
+    screeningTime: screeningTime,
+    ticketPrice: ticketPrice,
+    imageUrl: imageUrl,
 
 
 );
-}}
+}
+
+}
