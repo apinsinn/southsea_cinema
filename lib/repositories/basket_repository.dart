@@ -1,6 +1,5 @@
 import 'package:southsea_cinema/models/basket_item.dart';
 
-
 class BasketRepository {
   BasketRepository._internal();
 
@@ -16,6 +15,7 @@ class BasketRepository {
   void addItem(BasketItem item) {
     _basketItems.add(item);
   }
+
   void removeItem(BasketItem item) {
     _basketItems.remove(item);
   }
@@ -32,7 +32,7 @@ class BasketRepository {
     return getTotalItems();
   }
 
-  double getSubtotal(){
+  double getSubtotal() {
     double subtotal = 0.0;
     for (var item in _basketItems) {
       subtotal += item.lineTotal;
@@ -40,13 +40,7 @@ class BasketRepository {
     return subtotal;
   }
 
-  
-
-
-  
-
-  void clear(){
+  void clear() {
     _basketItems.clear();
   }
 }
-

@@ -13,10 +13,8 @@ class SettingsView extends StatelessWidget {
       ),
       drawer: const NavDrawer(),
       body: const Center(
-        child: Text(
-          'Settings'),
-        ),
-      
+        child: Text('Settings'),
+      ),
     );
   }
 }

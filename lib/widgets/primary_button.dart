@@ -8,7 +8,7 @@ class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
-    required this.onPressed, 
+    required this.onPressed,
   });
 
   @override
@@ -23,6 +23,6 @@ class PrimaryButton extends StatelessWidget {
       ),
       onPressed: onPressed,
       child: Text(label),
-      );
+    );
   }
 }

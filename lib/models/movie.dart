@@ -20,7 +20,6 @@ class Movie {
     return '£${ticketPrice.toStringAsFixed(2)}';
   }
 
-
   factory Movie.fromJson(Map<String, dynamic> json) {
     final String id = json['id'] as String;
     final String title = json['title'] as String;
@@ -30,36 +29,27 @@ class Movie {
     final num priceNumber = json['ticketPrice'] as num;
     final double ticketPrice = priceNumber.toDouble();
     final String imageUrl = json['imageUrl'] as String;
-      
 
-  
-
-
-
-
-  return Movie(
-    id: id,
-    title: title,
-    synopsis: synopsis,
-    ageRating: ageRating,
-    screeningTime: screeningTime,
-    ticketPrice: ticketPrice,
-    imageUrl: imageUrl,
-
-
-);
-}
- Map<String, dynamic> toJson(){
-  final Map<String, dynamic> data = <String, dynamic>{
-    'id': id,
-    'title': title,
-    'synopsis': synopsis,
-    'ageRating': ageRating,
-    'screeningTime': screeningTime,
-    'ticketPrice': ticketPrice,
-    'imageUrl': imageUrl,
-  };
-  return data;
- }
-
+    return Movie(
+      id: id,
+      title: title,
+      synopsis: synopsis,
+      ageRating: ageRating,
+      screeningTime: screeningTime,
+      ticketPrice: ticketPrice,
+      imageUrl: imageUrl,
+    );
+  }
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{
+      'id': id,
+      'title': title,
+      'synopsis': synopsis,
+      'ageRating': ageRating,
+      'screeningTime': screeningTime,
+      'ticketPrice': ticketPrice,
+      'imageUrl': imageUrl,
+    };
+    return data;
+  }
 }

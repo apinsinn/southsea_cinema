@@ -10,7 +10,7 @@ class MovieRepository {
     if (cachedMovies != null) {
       return cachedMovies;
     }
-    
+
     return const [
       Movie(
         id: '1',
@@ -36,7 +36,6 @@ class MovieRepository {
   }
 
   Movie? getMovieById(String id) {
-   
     for (final movie in getMovies()) {
       if (movie.id == id) {
         return movie;
@@ -62,7 +61,5 @@ class MovieRepository {
 
     _cachedMovies = loadedMovies;
     return loadedMovies;
-
   }
 }
-

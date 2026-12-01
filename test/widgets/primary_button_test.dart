@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
-void main(){
+void main() {
   testWidgets('PrimaryButton renders its label', (WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -16,10 +16,10 @@ void main(){
     );
 
     expect(find.text('Book Now'), findsOneWidget);
-
   });
 
-  testWidgets('PrimaryButton invokes onPressed when tapped', (WidgetTester tester) async {
+  testWidgets('PrimaryButton invokes onPressed when tapped',
+      (WidgetTester tester) async {
     bool wasPressed = false;
 
     await tester.pumpWidget(

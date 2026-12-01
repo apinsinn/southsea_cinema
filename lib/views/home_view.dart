@@ -27,11 +27,11 @@ class _HomeViewState extends State<HomeView> {
     try {
       final MovieRepository repository = MovieRepository();
       final List<Movie> movies = await repository.loadMoviesFromAsset();
-      
+
       if (!mounted) {
         return;
       }
-      setState((){
+      setState(() {
         _movies = movies;
         _loading = false;
       });
@@ -44,9 +44,7 @@ class _HomeViewState extends State<HomeView> {
         _loading = false;
       });
     }
-    }
-  
-
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +52,7 @@ class _HomeViewState extends State<HomeView> {
     if (_loading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (_errorMessage.isNotEmpty) {
-      body =  Center(child: Text(_errorMessage));
+      body = Center(child: Text(_errorMessage));
     } else {
       body = ListView.builder(
         itemCount: _movies.length,
@@ -64,19 +62,11 @@ class _HomeViewState extends State<HomeView> {
       );
     }
 
-
-
-
-
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(appTitle),
+        appBar: AppBar(
+          title: const Text(appTitle),
         ),
         drawer: const NavDrawer(),
         body: body);
-  
-      
   }
 }
-
